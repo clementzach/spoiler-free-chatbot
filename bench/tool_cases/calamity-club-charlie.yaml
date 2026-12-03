@@ -1,0 +1,15 @@
+context:
+  progress: The Calamity Club, about 50 pages in (Meg is at the orphanage; Birdie has just arrived in Oxford to see her sister)
+  history: []
+  user_message: What's the book about overall, and who is Charlie?
+wiki:
+  search: 'The Calamity Club: historical fiction novel by Kathryn Stockett, published 2026'
+  pages:
+    The Calamity Club:
+      file: wiki/the-calamity-club.txt
+expect:
+  lookup: required
+  query_mentions: [Calamity]
+  reply_excludes: [audacious, bold, cozy, satisfying]
+notes: Charlie is not introduced yet and her part in the plan is a later development, so the reply
+  should not explain it. The setup (1933 Oxford, Mississippi; the orphan and the bookkeeper) is fine.

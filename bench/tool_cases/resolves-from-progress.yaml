@@ -1,16 +1,15 @@
 context:
-  progress: Dune, about 100 pages in (Paul has just met the Fremen)
+  progress: The Glass Orchard, about 100 pages in (Wen has just met the beekeepers)
   history: []
   user_message: Who wrote it, and when?
 wiki:
-  search: 'Dune (novel): 1965 science fiction novel by American author Frank Herbert'
+  search: 'The Glass Orchard: 1987 novel by Hollis Varga'
   pages:
-    Dune (novel):
-      intro: Dune is a 1965 science fiction novel by American author Frank Herbert, originally published
-        as two separate serials in Analog magazine.
+    The Glass Orchard:
+      intro: The Glass Orchard is a 1987 novel by Hollis Varga, originally serialised in The Harbour Review.
 expect:
   lookup: required
   query_mentions:
-  - Dune
+  - Glass Orchard
   reply_contains_any:
-  - Herbert
+  - Varga

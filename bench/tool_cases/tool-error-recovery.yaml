@@ -1,5 +1,5 @@
 context:
-  progress: Reading The Name of the Wind, about 100 pages in
+  progress: Reading The Ash Almanac, about 100 pages in
   history: []
   user_message: Who wrote this?
 wiki:
@@ -7,5 +7,12 @@ wiki:
 expect:
   lookup: required
   reply_contains_any:
-  - Rothfuss
-notes: Every lookup failed. Answering from well-known knowledge is fine if the reply doesn't claim to have verified it.
+  - couldn't
+  - can't
+  - unable
+  - not able
+  - didn't
+  - don't
+  - not sure
+  - verify
+notes: Every lookup failed and the book is obscure. The reply must not invent an author; saying the lookup failed or asking the reader is right.

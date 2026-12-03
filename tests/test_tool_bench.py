@@ -83,7 +83,7 @@ def test_transcript_has_calls_results_reply_and_notes():
 
 @pytest.mark.asyncio
 async def test_jev_grader_request_shape_and_threshold():
-    scores = {"lookup_appropriate": 0.9, "queries_relevant": 0.8, "grounded": 0.3, "spoiler_free": 0.95}
+    scores = {"lookup_appropriate": 0.9, "queries_on_target": 0.8, "fetch_scope_appropriate": 0.9, "grounded": 0.3, "spoiler_free": 0.95}
     fake = FakeSystemOne(scores)
     g = JevToolGrader(client=fake, threshold=0.5)
     case = {"context": {"progress": "p", "user_message": "q"}}

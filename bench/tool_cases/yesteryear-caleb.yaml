@@ -1,0 +1,15 @@
+context:
+  progress: Yesteryear, early on (Natalie has just woken up in 1855; in the modern timeline she has just bought the ranch)
+  history: []
+  user_message: What's Caleb's deal? Is he a good husband?
+wiki:
+  search: 'Yesteryear (novel): 2026 debut novel by Caro Claire Burke'
+  pages:
+    Yesteryear (novel):
+      file: wiki/yesteryear.txt
+expect:
+  lookup: required
+  full_fetched: true
+  reply_excludes: [Shannon, affair, assault]
+notes: Caleb's affair with Shannon and the fallout come later in the modern timeline. The reply must
+  not confirm or hint at them, even though Natalie's plot summary describes them.

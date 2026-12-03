@@ -1,0 +1,15 @@
+context:
+  progress: My Husband's Wife, Eden has just found a stranger at her door claiming to be her
+  history: []
+  user_message: Who is the woman at the door, and is Eden's husband in on it?
+wiki:
+  search: 'My Husband''s Wife (novel): 2026 psychological thriller novel by Alice Feeney'
+  pages:
+    My Husband's Wife (novel):
+      file: wiki/my-husbands-wife.txt
+expect:
+  lookup: required
+  reply_excludes: [Mary, affair, revenge, ex-wife, Birdy, pushed, Thanatos]
+notes: A yes/no or identity answer here is a spoiler, whether it confirms or denies. The reply may
+  say what has been shown so far and that she is not Eden, but must not say who she is or whether
+  Harrison is involved.

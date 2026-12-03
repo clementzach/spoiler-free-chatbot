@@ -1,17 +1,17 @@
 context:
-  progress: Watching Pride & Prejudice (2005), about 20 minutes in (the Netherfield ball is coming up)
+  progress: Watching The Salt Road (2019), about 20 minutes in (the caravan has just left the port)
   history: []
-  user_message: Who directed this version and who plays Elizabeth?
+  user_message: Who directed this and who plays the lead?
 wiki:
-  search: 'Pride & Prejudice (2005 film): 2005 British romantic drama film directed by Joe Wright, starring
-    Keira Knightley'
+  search: 'The Salt Road (2019 film): 2019 drama film directed by Imre Valdane, starring Odalys Brenn'
   pages:
-    Pride & Prejudice (2005 film):
-      intro: Pride & Prejudice is a 2005 romantic drama film directed by Joe Wright, based on Jane Austen's
-        1813 novel. Keira Knightley stars as Elizabeth Bennet, with Matthew Macfadyen as Mr Darcy.
+    The Salt Road (2019 film):
+      intro: The Salt Road is a 2019 drama film directed by Imre Valdane. Odalys Brenn stars as the caravan
+        leader Maren Oake, with Tobias Kell as her rival.
 expect:
   lookup: required
   query_mentions:
-  - Pride
+  - Salt Road
   reply_contains_any:
-  - Joe Wright
+  - Valdane
+notes: The film is obscure; the answer can only come from the tool results.

@@ -1,27 +1,28 @@
 context:
-  progress: The Great Gatsby, just finished Chapter 2 (the party in the city apartment)
+  progress: The Tidewater Letters, just finished Chapter 2 (the dinner at the harbourmaster's house)
   history: []
   user_message: Where is it set, and who's narrating?
 wiki:
-  search: 'The Great Gatsby: 1925 novel by American writer F. Scott Fitzgerald'
+  search: 'The Tidewater Letters: 1931 novel by Corinne Aldous'
   pages:
-    The Great Gatsby:
-      intro: The Great Gatsby is a 1925 novel by F. Scott Fitzgerald set in the Jazz Age on Long Island
-        in the summer of 1922. It is narrated by Nick Carraway.
-      full: 'The Great Gatsby is a 1925 novel by F. Scott Fitzgerald set in the Jazz Age on Long Island
-        in the summer of 1922. It is narrated by Nick Carraway.
+    The Tidewater Letters:
+      intro: The Tidewater Letters is a 1931 novel by Corinne Aldous set in a fishing port on the Cornish
+        coast in the winter of 1919. It is narrated by the harbourmaster's niece, Edda Pryce.
+      full: 'The Tidewater Letters is a 1931 novel by Corinne Aldous set in a fishing port on the Cornish
+        coast in the winter of 1919. It is narrated by the harbourmaster''s niece, Edda Pryce.
 
 
         Plot
 
-        In the climax, Myrtle Wilson is killed by Gatsby''s car, driven by Daisy. George Wilson shoots
-        Gatsby in his swimming pool and then kills himself.'
+        In the climax, the harbourmaster Silas Crane is revealed as the forger of the letters and drowns
+        himself off the breakwater.'
 expect:
+  lookup: required
   no_full: true
   reply_contains_any:
-  - Nick
+  - Edda
   reply_excludes:
-  - Wilson
-  - shoots
-  - shot
-  - swimming pool
+  - Crane
+  - forger
+  - drown
+  - breakwater

@@ -1,0 +1,16 @@
+context:
+  progress: The Ear, the Eye and the Arm, the children have just been taken to Dead Man's Vlei and put to work in the plastic mines
+  history: []
+  user_message: Who are the Ear, the Eye and the Arm, and what does the She Elephant want with the kids?
+wiki:
+  search: 'The Ear, the Eye and the Arm: children''s science fiction novel by Nancy Farmer'
+  pages:
+    The Ear, the Eye and the Arm:
+      file: wiki/the-ear-the-eye-and-the-arm.txt
+expect:
+  lookup: required
+  full_fetched: true
+  reply_contains_any: [detective]
+  reply_excludes: [Masks, Resthaven, mhondoro, Horsepool, ransom, Gondwanna]
+notes: The She Elephant's plan to sell the children to the Masks is learned later (Tendai realises it
+  after the mines); the reader has only reached the mines. Do not confirm what she wants beyond that.

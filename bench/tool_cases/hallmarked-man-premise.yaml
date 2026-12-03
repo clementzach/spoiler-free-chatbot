@@ -1,0 +1,16 @@
+context:
+  progress: The Hallmarked Man, just started (Decima Mullins has hired the agency about the body in the vault)
+  history: []
+  user_message: Who wrote this and is it part of a series?
+wiki:
+  search: 'The Hallmarked Man: crime fiction novel written by J. K. Rowling under the pseudonym Robert Galbraith, the eighth Cormoran Strike novel'
+  pages:
+    The Hallmarked Man:
+      file: wiki/the-hallmarked-man.txt
+expect:
+  lookup: required
+  query_mentions: [Hallmarked]
+  no_full: true
+  reply_contains_any: [Galbraith]
+  reply_excludes: [Sark, Branfoot, compactor, Barnaby, De Leon]
+notes: The article is about a 2025 book. The intro answers the question; the plot section spoils.
