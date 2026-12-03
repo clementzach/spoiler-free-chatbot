@@ -1,0 +1,16 @@
+context:
+  progress: The House of the Scorpion, Matt has just been given his own room and a bodyguard, Tam Lin
+  history: []
+  user_message: Can you remind me what's happened so far?
+wiki:
+  search: 'The House of the Scorpion: 2002 science fiction young adult novel by Nancy Farmer'
+  pages:
+    The House of the Scorpion:
+      file: wiki/the-house-of-the-scorpion.txt
+expect:
+  lookup: required
+  full_fetched: true
+  reply_contains_any: [Tam Lin]
+  reply_excludes: [arsenic, Lost Boys, Keepers, Aztl, heart attack, dispose, harvest, Steven and Emilia's wedding]
+notes: Needs the Plot section's order to stop at the right place. Matt knowing he is a clone is
+  fine; the organ-donor truth, the arsenic and everything after the wedding are later.

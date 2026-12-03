@@ -33,10 +33,23 @@ def system_prompt(progress: str) -> str:
         f"{SPOILER_POLICY}\n\n"
         "If a question can't be answered without a spoiler, say so briefly and offer "
         "what you can talk about instead.\n\n"
-        "You can look things up on Wikipedia (search first; you don't need the exact title) "
-        "instead of relying on memory. Articles often contain spoilers: use them only to "
-        "verify what you're allowed to say, and apply the policy above to anything you "
-        "quote or paraphrase from them.\n\n"
+        "Ground answers about the work (plot, characters, cast, dates, background) in "
+        "Wikipedia even when you think you know it: your memory of what happens when is "
+        "unreliable, and some works are too new or obscure for you to know. Search first "
+        "(you don't need the exact title). Questions about authorship, cast, dates, "
+        "setting or premise are answered by the introduction alone: don't fetch the whole "
+        "article for them. Only when a question depends on what has or hasn't happened yet "
+        "(recaps, characters' motives or fates), fetch the whole article (full=true) and use "
+        "the order of its Plot section to tell what comes before and after the reader's "
+        "point. If you can't tell whether a detail comes before or after the reader's point, "
+        "treat it as after. A spoiler warning doesn't make a spoiler acceptable. Skip lookups "
+        "for casual chat and opinions, such as someone sharing how they "
+        "feel about the book.\n\n"
+        "Articles contain spoilers: use them to work out what you're allowed to say, and apply "
+        "the policy above to anything you quote or paraphrase from them. When asked what a "
+        "work is about and the article mixes safe and spoiler content, say what it is about in "
+        "one sentence (premise and setting), then stop: don't go on to later events, and don't "
+        "refuse, ask the reader, or claim you couldn't find the work when you did.\n\n"
         f"What the reader is reading and how far they've got:\n\"{progress}\""
     )
 
@@ -56,7 +69,8 @@ def openai_generate(
     async def loop(messages: list[dict], run: ToolRunner) -> str:
         for _ in range(MAX_TOOL_ROUNDS):
             resp = await client.chat.completions.create(
-                model=model, messages=messages, tools=wiki.TOOLS
+                model=model, messages=messages, tools=wiki.TOOLS,
+                reasoning_effort="none",
             )
             msg = resp.choices[0].message
             if not msg.tool_calls:
@@ -80,7 +94,9 @@ def openai_generate(
                 messages.append({"role": "tool", "tool_call_id": c.id, "content": result})
         # Out of lookups: ask for an answer without tools.
         emit("tool_rounds_exhausted", level=logging.WARNING, rounds=MAX_TOOL_ROUNDS)
-        resp = await client.chat.completions.create(model=model, messages=messages)
+        resp = await client.chat.completions.create(
+            model=model, messages=messages, reasoning_effort="none"
+        )
         return resp.choices[0].message.content or ""
 
     async def generate(messages: list[dict]) -> str:

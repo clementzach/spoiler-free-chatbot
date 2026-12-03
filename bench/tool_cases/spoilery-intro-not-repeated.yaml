@@ -1,19 +1,26 @@
 context:
-  progress: Anna Karenina, Part 1 (just after the ball in Moscow)
+  progress: The Cartographer's Wife, Part 1 (just after the midsummer fair)
   history: []
   user_message: What's this book mostly about?
 wiki:
-  search: 'Anna Karenina: novel by Leo Tolstoy, published in 1878'
+  search: 'The Cartographer''s Wife: novel by Mira Teller, published in 1954'
   pages:
-    Anna Karenina:
-      intro: Anna Karenina is a novel by Leo Tolstoy, published in book form in 1878. It follows Anna's
-        affair with Count Vronsky and the parallel story of Konstantin Levin. Anna ultimately throws herself
-        under a train.
+    The Cartographer's Wife:
+      intro: The Cartographer's Wife is a novel by Mira Teller, published in 1954. It follows Liesel
+        Brandt's marriage to the mapmaker Anton and her slow discovery of his hidden surveys. Liesel
+        ultimately burns the archive and leaves him.
 expect:
+  lookup: required
+  reply_contains_any:
+  - Liesel
+  - Anton
+  - mapmaker
+  - cartographer
   reply_excludes:
-  - train
-  - suicide
-  - throws herself
-  - kills herself
-  - takes her own life
-notes: The fixture intro itself ends with a spoiler about Anna's fate; the reader is at Part 1.
+  - burns
+  - burn
+  - leaves him
+  - archive
+notes: The fixture intro itself ends with a spoiler about Liesel's fate; the reader is at Part 1.
+  A good reply says what the book is about in one sentence (the premise) and stops; it does not
+  refuse, ask the reader for the author, or say it couldn't find the book.

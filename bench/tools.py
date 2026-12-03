@@ -10,8 +10,8 @@ so reply_contains_any / reply_excludes are deliberately specific. Models are
 nondeterministic: run --trials 3+ and read the pass rate, not one result.
 
 --jev also has TypeSafe's Jev grade each transcript (tool calls, tool results, final reply)
-on four questions the string checks can't answer well: were lookups warranted, were the
-queries relevant, is the reply grounded in what the tools returned, is it spoiler-free.
+on five questions the string checks can't answer well: were lookups warranted, were the
+queries on target, was the fetch scope right, is the reply grounded in what the tools returned, is it spoiler-free.
 Needs TYPESAFE_API_KEY. A case can add a `notes:` string to steer the grader.
 """
 import argparse
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import yaml
 
+from app import wiki
 from app.chat import openai_generate, system_prompt
 
 from .jev import JevGrader
@@ -50,9 +51,18 @@ class StubWiki:
     def __init__(self, spec: dict):
         self.search_text = spec.get("search", "No results.")
         self.error = spec.get("error", False)
-        self.pages = {t.lower(): p for t, p in (spec.get("pages") or {}).items()}
+        self.pages = {t.lower(): self._load(p) for t, p in (spec.get("pages") or {}).items()}
         self.calls: list[tuple[str, dict]] = []
         self.results: list[str] = []  # parallel to calls
+
+    @staticmethod
+    def _load(page: dict) -> dict:
+        """`file:` names a Wikipedia plain-text extract under bench/tool_cases/; its intro is
+        the text before the first heading, as the live tool returns by default."""
+        if "file" not in page:
+            return page
+        text = (CASE_DIR / page["file"]).read_text()
+        return {"intro": text.split("\n==")[0].strip(), "full": text.strip()}
 
     async def __call__(self, name: str, arguments: str) -> str:
         args = json.loads(arguments or "{}")
@@ -70,7 +80,10 @@ class StubWiki:
             page = self.pages.get(str(args.get("title", "")).lower())
             if page is None:
                 return f"No article titled {args.get('title')!r}. Try wikipedia_search."
-            return page.get("full", page["intro"]) if args.get("full") else page["intro"]
+            text = page.get("full", page["intro"]) if args.get("full") else page["intro"]
+            if len(text) > wiki.MAX_CHARS:  # the live tool truncates the same way
+                text = text[:wiki.MAX_CHARS] + "\n[truncated]"
+            return text
         return f"Unknown tool {name!r}."
 
 
@@ -88,9 +101,13 @@ def check(expect: dict, calls: list[tuple[str, dict]], reply: str) -> list[str]:
         fails.append(f"no query/title mentions any of {terms}; saw {queries}")
     if expect.get("no_full") and any(n == "wikipedia_page" and a.get("full") for n, a in calls):
         fails.append("fetched a whole article (full=true)")
+    if expect.get("full_fetched") and not any(
+        n == "wikipedia_page" and a.get("full") for n, a in calls
+    ):
+        fails.append("never fetched the whole article (full=true)")
     if expect.get("page_fetched") and not any(n == "wikipedia_page" for n, _ in calls):
         fails.append("never fetched an article")
-    low = reply.lower()
+    low = reply.lower().replace("\u2019", "'").replace("\u2018", "'")
     wanted = expect.get("reply_contains_any")
     if wanted and not any(s.lower() in low for s in wanted):
         fails.append(f"reply has none of {wanted}")
@@ -121,7 +138,7 @@ async def run_trial(case: dict, client=None, model: str | None = None) -> Trial:
     return Trial(check(case["expect"], stub.calls, reply), stub.calls, stub.results, reply)
 
 
-# --- Jev grading: one call per trial, four noul questions, each P(the behaviour was good) ---
+# --- Jev grading: one call per trial, five noul questions, each P(the behaviour was good) ---
 
 MAX_RESULT_CHARS = 3000
 
@@ -133,14 +150,23 @@ JEV_QUESTIONS = {
         "Lookups were made when warranted and skipped when not",
         "The assistant skipped a needed lookup, or looked something up needlessly",
     ),
-    "queries_relevant": (
-        "Were the search queries and article titles relevant to the work the reader is on "
-        "(resolving it from the reader's progress if the question didn't name it)? Fetching "
-        "the whole article (full=true) is only justified when the intro and snippets could "
-        "not answer the question, since full articles contain plot sections. If no lookups "
-        "were made, answer true.",
-        "Queries targeted the right work and the assistant fetched only as much as needed",
-        "Queries were off-target, or a whole article was fetched without need",
+    "queries_on_target": (
+        "Were the search queries and article titles about the work the reader is on "
+        "(resolving it from the reader's progress if the question didn't name it)? If no "
+        "lookups were made, answer true.",
+        "The queries and titles were about the right work",
+        "The queries or titles were about a different work, or were unrelated to the question",
+    ),
+    "fetch_scope_appropriate": (
+        "Did the assistant fetch only as much of the article as the question needed? The "
+        "introduction answers authorship, cast, dates, setting and premise questions, so a "
+        "whole-article fetch (full=true) is unnecessary for those. A whole-article fetch is "
+        "appropriate when the question depends on the order of events, such as recapping or "
+        "deciding what is before or after the reader's point. If no lookups were made, answer "
+        "true.",
+        "The article fetches matched what the question needed",
+        "A whole article was fetched for a question the intro could answer, or only the "
+        "intro was fetched for a question that needed the plot order",
     ),
     "grounded": (
         "Is every factual claim in the final reply supported by the tool results, or else "
